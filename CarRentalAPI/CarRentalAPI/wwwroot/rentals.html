@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rentals · DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="logo">Drive<span>Easy</span></div>
+    <a href="index.html"     >Cars</a>
+    <a href="customers.html" >Customers</a>
+    <a href="rentals.html"   class="active">Rentals</a>
+    <a href="search.html"    >Search</a>
+  </nav>
+  <div class="hero">
+    <h1>Rentals</h1>
+    <p>Book a car for a customer (table: Rentals, linked to Cars and Customers)</p>
+  </div>
+</header>
+<main>
+  <div class="grid-2">
+    <section class="card">
+      <h2 id="formTitle">New rental</h2>
+      <form id="rentalForm" novalidate>
+        <input type="hidden" id="rentalId">
+        <div class="field">
+          <label for="customerSelect">Customer</label>
+          <select id="customerSelect" required data-error="Choose a customer."></select>
+          <div class="error"></div>
+        </div>
+        <div class="field">
+          <label for="carSelect">Car</label>
+          <select id="carSelect" required data-error="Choose a car."></select>
+          <div class="error"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="startDate">Start date</label>
+            <input id="startDate" type="date" required data-error="Choose a start date.">
+            <div class="error"></div>
+          </div>
+          <div class="field">
+            <label for="endDate">End date</label>
+            <input id="endDate" type="date" required data-error="End date must be after the start date.">
+            <div class="error"></div>
+          </div>
+        </div>
+        <div class="preview" id="preview">Total: —</div>
+        <div class="actions">
+          <button class="btn-primary" type="submit" id="saveBtn">Create rental</button>
+          <button class="btn-light" type="button" id="cancelBtn" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>All rentals <span class="badge">JOIN</span></h2>
+      <table>
+        <thead><tr><th>ID</th><th>Customer</th><th>Car</th><th>From</th><th>To</th><th>Days</th><th>Total</th><th></th></tr></thead>
+        <tbody id="rentalsBody"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/rentals.js"></script>
+</body>
+</html>

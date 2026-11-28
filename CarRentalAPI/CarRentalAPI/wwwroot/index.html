@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cars · DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="logo">Drive<span>Easy</span></div>
+    <a href="index.html"     class="active">Cars</a>
+    <a href="customers.html" >Customers</a>
+    <a href="rentals.html"   >Rentals</a>
+    <a href="search.html"    >Search</a>
+  </nav>
+  <div class="hero">
+    <h1>Cars</h1>
+    <p>Add, edit and delete the cars in the fleet (table: Cars)</p>
+  </div>
+</header>
+<main>
+  <div class="grid-2">
+    <section class="card">
+      <h2 id="formTitle">Add a car</h2>
+      <form id="carForm" novalidate>
+        <input type="hidden" id="carId">
+        <div class="field">
+          <label for="brand">Brand</label>
+          <input id="brand" type="text" required maxlength="50" pattern="[A-Za-z][A-Za-z\- ]{1,49}"
+                 data-error="Brand must contain letters only (no numbers)." placeholder="e.g. Toyota">
+          <div class="error"></div>
+        </div>
+        <div class="field">
+          <label for="model">Model</label>
+          <input id="model" type="text" required maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9\- ]{0,49}"
+                 data-error="Letters, numbers, spaces and '-' only." placeholder="e.g. Corolla">
+          <div class="error"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="year">Year</label>
+            <input id="year" type="number" required min="1990" max="2030" step="1"
+                   data-error="Year must be between 1990 and 2030." placeholder="2024">
+            <div class="error"></div>
+          </div>
+          <div class="field">
+            <label for="price">Price / day ($)</label>
+            <input id="price" type="number" required min="1" step="0.01"
+                   data-error="Price must be greater than 0." placeholder="60">
+            <div class="error"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="image">Image path (optional)</label>
+          <input id="image" type="text" maxlength="200" placeholder="/images/car-placeholder.svg">
+          <div class="error"></div>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" type="submit" id="saveBtn">Add car</button>
+          <button class="btn-light" type="button" id="cancelBtn" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Fleet</h2>
+      <table>
+        <thead><tr><th></th><th>ID</th><th>Car</th><th>Year</th><th>Price/day</th><th></th></tr></thead>
+        <tbody id="carsBody"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/cars.js"></script>
+</body>
+</html>

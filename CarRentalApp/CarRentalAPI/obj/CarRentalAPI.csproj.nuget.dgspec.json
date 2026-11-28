@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj": {}
+    "C:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj": {}
   },
   "projects": {
-    "c:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj": {
+    "C:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj",
+        "projectUniqueName": "C:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj",
         "projectName": "CarRentalAPI",
-        "projectPath": "c:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj",
+        "projectPath": "C:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\CarRentalAPI.csproj",
         "packagesPath": "C:\\Users\\bnvra\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\obj\\",
+        "outputPath": "C:\\Users\\bnvra\\Desktop\\webproject\\CarRentalApp\\CarRentalAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

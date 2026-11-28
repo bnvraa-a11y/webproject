@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search · DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="logo">Drive<span>Easy</span></div>
+    <a href="index.html"     >Cars</a>
+    <a href="customers.html" >Customers</a>
+    <a href="rentals.html"   >Rentals</a>
+    <a href="search.html"    class="active">Search</a>
+  </nav>
+  <div class="hero">
+    <h1>Search</h1>
+    <p>Search one table, or several tables at once with a JOIN</p>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>Search one table <span class="badge">Cars</span></h2>
+    <div class="sql">SELECT * FROM Cars WHERE Brand LIKE '%text%' OR Model LIKE '%text%'</div>
+    <form class="toolbar" id="carSearch">
+      <input id="carQuery" type="search" placeholder="Brand or model, e.g. audi">
+      <button class="btn-primary">Search</button>
+    </form>
+    <table>
+      <thead><tr><th>ID</th><th>Brand</th><th>Model</th><th>Year</th><th>Price/day</th></tr></thead>
+      <tbody id="carResults"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Search one table <span class="badge">Customers</span></h2>
+    <div class="sql">SELECT * FROM Customers WHERE FullName LIKE '%text%' OR Phone LIKE '%text%' OR Email LIKE '%text%'</div>
+    <form class="toolbar" id="customerSearch">
+      <input id="customerQuery" type="search" placeholder="Name, phone or email">
+      <button class="btn-primary">Search</button>
+    </form>
+    <table>
+      <thead><tr><th>ID</th><th>Full name</th><th>Phone</th><th>Email</th></tr></thead>
+      <tbody id="customerResults"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Search multiple tables <span class="badge">Rentals ⨝ Customers ⨝ Cars</span></h2>
+    <div class="sql">SELECT r.RentalId, c.FullName, car.Brand + ' ' + car.Model, r.StartDate, r.EndDate, r.TotalPrice
+FROM Rentals r
+INNER JOIN Customers c ON c.CustomerId = r.CustomerId
+INNER JOIN Cars car    ON car.CarId    = r.CarId
+WHERE c.FullName LIKE '%text%' OR car.Brand LIKE '%text%' OR car.Model LIKE '%text%'</div>
+    <form class="toolbar" id="rentalSearch">
+      <input id="rentalQuery" type="search" placeholder="Customer name or car, e.g. ahmed or tesla">
+      <button class="btn-primary">Search</button>
+    </form>
+    <table>
+      <thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Car</th><th>From</th><th>To</th><th>Days</th><th>Total</th></tr></thead>
+      <tbody id="rentalResults"></tbody>
+    </table>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

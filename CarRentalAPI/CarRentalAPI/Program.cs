@@ -1,9 +1,11 @@
+using CarRentalAPI.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Add CORS service to allow any origin to connect
+// 1. Allow any origin to call the API
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
@@ -14,15 +16,18 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 
+// 2. Database access (connection string "DefaultConnection" in appsettings.json)
+builder.Services.AddSingleton<Db>();
+
 var app = builder.Build();
 
 app.UseHttpsRedirection();
-
-// 2. Enable CORS policy before mapping controllers
 app.UseCors("AllowAll");
 
-app.MapControllers();
-
+// 3. Serve the web pages in wwwroot (index.html opens by default)
+app.UseDefaultFiles();
 app.UseStaticFiles();
+
+app.MapControllers();
 
 app.Run();

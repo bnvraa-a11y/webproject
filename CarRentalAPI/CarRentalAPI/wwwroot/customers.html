@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers · DriveEasy Car Rental</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="logo">Drive<span>Easy</span></div>
+    <a href="index.html"     >Cars</a>
+    <a href="customers.html" class="active">Customers</a>
+    <a href="rentals.html"   >Rentals</a>
+    <a href="search.html"    >Search</a>
+  </nav>
+  <div class="hero">
+    <h1>Customers</h1>
+    <p>Manage the people who rent cars (table: Customers)</p>
+  </div>
+</header>
+<main>
+  <div class="grid-2">
+    <section class="card">
+      <h2 id="formTitle">Add a customer</h2>
+      <form id="customerForm" novalidate>
+        <input type="hidden" id="customerId">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" required maxlength="100" pattern="[A-Za-z ]{3,100}"
+                 data-error="Name must contain letters only (e.g. 12345 is not allowed)." placeholder="e.g. Ahmed Hassan">
+          <div class="error"></div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" required maxlength="15" pattern="(\+[0-9]{9,14}|[0-9]{10,15})"
+                 data-error="Phone must be 10-15 digits (no letters)." placeholder="05321234567">
+          <div class="error"></div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required maxlength="100" pattern=".+@.+\..+"
+                 data-error="Enter a valid email, e.g. name@mail.com" placeholder="name@mail.com">
+          <div class="error"></div>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" type="submit" id="saveBtn">Add customer</button>
+          <button class="btn-light" type="button" id="cancelBtn" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Customers</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Full name</th><th>Phone</th><th>Email</th><th></th></tr></thead>
+        <tbody id="customersBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/customers.js"></script>
+</body>
+</html>
